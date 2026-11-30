@@ -235,7 +235,7 @@ The two 50% fades stack to 25% on purpose. Unfocused text is therefore never the
 | --- | --- | --- | --- |
 | button | 400 × 66 | Font33 | No unfocused texture: an unfocused button is text alone |
 | togglebutton | 400 × 66 | Font33 | Plus alt textures |
-| radiobutton | 400 × 66 | Font33 | textwidth 362, radio 16 × 16 |
+| radiobutton | 400 × 66 | Font33 | textwidth 362, radio 16 × 16 with 4 px corners (`RadioOn`, `RadioOff` at 25 %), drawn at its own size |
 | spincontrolex | 400 × 66 | Font33 | textwidth 335, spin 35 × 66 (the arrows' own size) |
 | spincontrol | 66 × 66 | Font33 | spin 35 × 66 (unused; draws each arrow at the control's own size) |
 | sliderex | 400 × 66 | Font33 | textwidth 120, slider 230 × 20 |

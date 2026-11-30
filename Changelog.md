@@ -59,6 +59,8 @@ _Improved_
 - scroll every label at a speed set by its own font size
 
 _Fixed_
+- fix the radio button box drawing with square corners
+- fix the video info details page drawing the rating over the poster, or showing nothing, for some items
 - fix short widgets never sliding into place
 - fix the music add-ons menu entry opening nothing
 - fix games, countries and roles showing no image in the list view
@@ -955,6 +957,9 @@ DialogPlayerProcessInfo.xml:
 
 DialogVideoInfo.xml:
 - separate genres, directors and writers with commas
+- decide what the details page shows from the item's ratings and streams rather than from the page's own controls, which Kodi does not process while the page is hidden and which reported a stale visibility
+- count the default rating as a rating, as Kodi's TV show scraper stores its rating as tmdb rather than under a named source, so the poster stayed on the left under the rating
+- list subtitles when an item has subtitles but no audio streams, as the block waited on a control that does not exist
 
 DialogVideoManager.xml:
 - add the ungroup button, which returns a version to the library as a standalone movie; versions only, as it has no effect on extras
@@ -1179,6 +1184,7 @@ media/:
   library icons, the three artwork placeholders, the two PVR fallbacks, the DSP add-on icon and the large logo
 - repack Textures.xbt: 366 frames to 332, 881 to 1054 kB, the list icons at 405 costing more than the removals save
 - move the busy spinners to extras/busy and the flag licences to extras/licences, as OSMC's package deletes everything in media/ except Textures.xbt
+- redraw RadioOn and RadioOff as 16 px boxes with 4 px corners, the size the radio button draws them at, instead of 8 px squares stretched to it
 
 
 addon.xml:

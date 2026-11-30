@@ -100,4 +100,10 @@
 	<!-- Achievements show only when signed in to RetroAchievements during a game; otherwise the dialog invites
 	     the reader to create an account -->
 	<expression name="GameAchievementsSignedIn">RetroPlayer.AchievementsLoggedIn + Player.HasGame</expression>
+
+	<!-- Video info: whether the details page has ratings (the default one or a named source) or audio and
+	     subtitle streams to list. Read from the item, not from the page's own controls, which are not
+	     processed while the page is hidden and so report a stale visibility. -->
+	<expression name="VideoInfoRatings">!String.IsEmpty(ListItem.RatingAndVotes) | !String.IsEmpty(ListItem.RatingAndVotes(imdb)) | !String.IsEmpty(ListItem.RatingAndVotes(metacritic)) | !String.IsEmpty(ListItem.RatingAndVotes(tomatometerallcritics)) | !String.IsEmpty(ListItem.RatingAndVotes(themoviedb)) | !String.IsEmpty(ListItem.RatingAndVotes(trakt))</expression>
+	<expression name="VideoInfoStreams">!String.IsEmpty(ListItem.Property(AudioCodec.1)) | !String.IsEmpty(ListItem.Property(SubtitleLanguage.1))</expression>
 </includes>
